@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsenal FC - เดอะ กันเนอร์ส (สโมสรฟุตบอลอาร์เซนอล)</title>
+    <!-- นำเข้าฟอนต์ภาษาไทย Prompt จาก Google Fonts เพื่อความทันสมัยและอ่านง่าย -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. การตั้งค่าตัวแปรสีและพื้นฐาน (CSS Variables)
+           สามารถเปลี่ยนโทนสีของเว็บได้ที่ส่วนนี้
+        ========================================= */
+        :root {
+            --arsenal-red: #EF0107;       /* สีแดงหลักของอาร์เซนอล */
+            --arsenal-dark-red: #9C0004;  /* สีแดงเข้มสำหรับ Hover */
+            --arsenal-navy: #063672;      /* สีกรมท่า (สีรอง) */
+            --arsenal-gold: #9C824A;      /* สีทอง (สีตกแต่ง/ถ้วยรางวัล) */
+            --bg-light: #F8F9FA;          /* สีพื้นหลังสว่าง */
+            --text-dark: #1E293B;         /* สีตัวอักษรหลัก */
+            --text-muted: #64748B;        /* สีตัวอักษรรอง */
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth; /* ทำให้การเลื่อนหน้าจอนุ่มนวลเมื่อคลิกเมนู */
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           2. แถบเมนูด้านบน (Navigation Bar)
+        ========================================= */
+        header {
+            background-color: var(--arsenal-red);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            background-color: var(--white);
+            color: var(--arsenal-red);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--arsenal-dark-red);
+            color: #FFD700;
+        }
+
+        /* =========================================
+           3. ส่วนแบนเนอร์หลัก (Hero Section)
+        ========================================= */
+        .hero {
+            background: linear-gradient(135deg, var(--arsenal-red) 0%, var(--arsenal-navy) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--arsenal-red);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            background-color: var(--arsenal-gold);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--arsenal-red);
+            color: var(--arsenal-red);
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--arsenal-red);
+            color: var(--white);
+        }
+
+        /* =========================================
+           4. โครงสร้างเนื้อหาหลัก (Container & Sections)
+        ========================================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--arsenal-navy);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background-color: var(--arsenal-red);
+            bottom: 0;
+            left: 20%;
+            border-radius: 2px;
+        }
+
+        /* =========================================
+           5. ส่วนประวัติการก่อตั้งทีม (History)
+        ========================================= */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--arsenal-red);
+        }
+
+        .history-card h3 {
+            color: var(--arsenal-red);
+            margin-bottom: 0.8rem;
+        }
+
+        /* =========================================
+           6. ส่วนรายชื่อผู้เล่น (Squad / Players)
+           สามารถเพิ่มการ์ดผู้เล่นได้ใน HTML
+        ========================================= */
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .player-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 4px solid var(--arsenal-navy);
+        }
+
+        .player-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--arsenal-red);
+        }
+
+        .player-number {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            background-color: var(--arsenal-red);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        .player-card h3 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .player-pos {
+            color: var(--arsenal-gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* =========================================
+           7. ส่วนผลงานและถ้วยรางวัล (Honours)
+        ========================================= */
+        .honours-section {
+            background-color: var(--arsenal-navy);
+            color: var(--white);
+            padding: 4rem 2rem;
+        }
+
+        .honours-section .section-title h2 {
+            color: var(--white);
+        }
+
+        .trophies-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .trophy-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .trophy-count {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FFD700;
+            display: block;
+        }
+
+        /* =========================================
+           8. ส่วนติดต่อผู้พัฒนา (Developer Contact & Footer)
+        ========================================= */
+        footer {
+            background-color: #111827;
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .dev-card {
+            max-width: 500px;
+            margin: 0 auto 2rem auto;
+            background: #1F2937;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--arsenal-gold);
+        }
+
+        .dev-card h3 {
+            color: var(--arsenal-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .line-badge {
+            display: inline-block;
+            background-color: #06C755; /* สีเขียวของแอป LINE */
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* =========================================
+           9. การปรับแต่งสำหรับหน้าจอมือถือ (Responsive)
+        ========================================= */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.8rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ส่วนหัวและเมนูนำทาง -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                ARSENAL FC <span>EST. 1886</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#history">ประวัติสโมสร</a></li>
+                <li><a href="#players">รายชื่อผู้เล่น</a></li>
+                <li><a href="#honours">ผลงานและถ้วยรางวัล</a></li>
+                <li><a href="#contact">ติดต่อผู้พัฒนา</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ส่วนแบนเนอร์ต้อนรับ -->
+    <section id="home" class="hero">
+        <h1>Victoria Concordia Crescit</h1>
+        <p>"ชัยชนะเกิดจากความสามัคคี" ยินดีต้อนรับสู่เว็บไซต์รวบรวมข้อมูล ประวัติศาสตร์ และความยิ่งใหญ่ของสโมสรฟุตบอลอาร์เซนอล (เดอะ กันเนอร์ส)</p>
+        <a href="#history" class="btn">สำรวจเรื่องราวของสโมสร</a>
+    </section>
+
+    <!-- ส่วนประวัติการก่อตั้งทีม -->
+    <section id="history" class="container">
+        <div class="section-title">
+            <h2>ประวัติการก่อตั้งสโมสร</h2>
+        </div>
+        <div class="history-grid">
+            <div class="history-card">
+                <h3>จุดเริ่มต้นที่วูลิช (ค.ศ. 1886)</h3>
+                <p>สโมสรก่อตั้งขึ้นในเดือนตุลาคม ค.ศ. 1886 โดยกลุ่มคนงานโรงงานผลิตอาวุธในย่านวูลิช (Woolwich) ทางตะวันออกเฉียงใต้ของลอนดอน ในชื่อแรกเริ่มว่า <strong>"ไดอัล สแควร์" (Dial Square)</strong> ก่อนจะเปลี่ยนเป็น รอยัล อาร์เซนอล</p>
+                <a href="https://www.arsenal.com/history" target="_blank" class="btn btn-outline">อ่านประวัติฉบับเต็ม &rarr;</a>
+            </div>
+            <div class="history-card">
+                <h3>ย้ายสู่ลอนดอนเหนือ & ยุคไร้พ่าย</h3>
+                <p>ในปี 1913 สโมสรย้ายสนามเหย้ามาที่ <strong>ไฮบิวรี (Highbury)</strong> และสร้างตำนานมากมาย โดยเฉพาะในฤดูกาล 2003-04 ภายใต้การคุมทีมของ อาร์แซน เวนเกอร์ ที่คว้าแชมป์พรีเมียร์ลีกโดย <strong>ไม่แพ้ใครเลยตลอดทั้งฤดูกาล (The Invincibles)</strong></p>
+                <a href="https://th.wikipedia.org/wiki/%E0%B8%AA%E0%B9%82%E0%B8%A1%E0%B8%AA%E0%B8%A3%E0%B8%9F%E0%B8%B8%E0%B8%95%E0%B8%9A%E0%B8%AD%E0%B8%A5%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%8B%E0%B8%99%E0%B8%AD%E0%B8%A5" target="_blank" class="btn btn-outline">อ่านเพิ่มเติมบน Wikipedia &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนรายชื่อผู้เล่น (สามารถคัดลอกบล็อก div.player-card เพื่อเพิ่มผู้เล่นได้เรื่อยๆ) -->
+    <section id="players" class="container">
+        <div class="section-title">
+            <h2>รายชื่อผู้เล่นชุดปัจจุบัน (ตัวหลัก)</h2>
+        </div>
+        <div class="players-grid">
+            
+            <!-- ผู้เล่นคนที่ 1 -->
+            <div class="player-card">
+                <div class="player-number">7</div>
+                <h3>บูกาโย ซากา (Bukayo Saka)</h3>
+                <div class="player-pos">กองหน้า / ปีกขวา</div>
+                <p>ผลผลิตจากอะคาเดมีของสโมสร กำลังสำคัญในแนวรุกและทีมชาติอังกฤษ</p>
+                <a href="https://www.arsenal.com/men/players" target="_blank" class="btn btn-outline">ดูโปรไฟล์นักเตะ</a>
+            </div>
+
+            <!-- ผู้เล่นคนที่ 2 -->
+            <div class="player-card">
+                <div class="player-number">8</div>
+                <h3>มาร์ติน โอเดการ์ด (Martin Ødegaard)</h3>
+                <div class="player-pos">กองกลางตัวรุก (กัปตันทีม)</div>
+                <p>จอมทัพชาวนอร์เวย์ ผู้สร้างสรรค์เกมและผู้นำในสนามของทัพปืนใหญ่</p>
+                <a href="https://www.arsenal.com/men/players" target="_blank" class="btn btn-outline">ดูโปรไฟล์นักเตะ</a>
+            </div>
+
+            <!-- ผู้เล่นคนที่ 3 -->
+            <div class="player-card">
+                <div class="player-number">41</div>
+                <h3>ดีแคลน ไรซ์ (Declan Rice)</h3>
+                <div class="player-pos">กองกลางตัวรับ</div>
+                <p>ห้องเครื่องคนสำคัญที่คอยคุมจังหวะเกมและตัดบอลได้อย่างยอดเยี่ยม</p>
+                <a href="https://www.arsenal.com/men/players" target="_blank" class="btn btn-outline">ดูโปรไฟล์นักเตะ</a>
+            </div>
+
+            <!-- ผู้เล่นคนที่ 4 -->
+            <div class="player-card">
+                <div class="player-number">2</div>
+                <h3>วิลเลียม ซาลิบา (William Saliba)</h3>
+                <div class="player-pos">กองหลังตัวกลาง</div>
+                <p>ปราการหลังชาวฝรั่งเศสที่แข็งแกร่งและเป็นหัวใจสำคัญในแนวรับ</p>
+                <a href="https://www.arsenal.com/men/players" target="_blank" class="btn btn-outline">ดูโปรไฟล์นักเตะ</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ส่วนผลงานตั้งแต่อดีตจนถึงปัจจุบัน -->
+    <section id="honours" class="honours-section">
+        <div class="section-title">
+            <h2>เกียรติประวัติและผลงานของสโมสร</h2>
+        </div>
+        <div class="trophies-grid">
+            <div class="trophy-box">
+                <span class="trophy-count">13</span>
+                <h3>แชมป์ลีกสูงสุดอังกฤษ</h3>
+                <p>(ดิวิชัน 1 เดิม และ พรีเมียร์ลีก)</p>
+            </div>
+            <div class="trophy-box">
+                <span class="trophy-count">14</span>
+                <h3>แชมป์ เอฟเอ คัพ</h3>
+                <p>(ครองสถิติสูงสุดตลอดกาล)</p>
+            </div>
+            <div class="trophy-box">
+                <span class="trophy-count">17</span>
+                <h3>แชมป์ คอมมิวนิตี ชิลด์</h3>
+                <p>(ถ้วยการกุศลเปิดฤดูกาล)</p>
+            </div>
+            <div class="trophy-box">
+                <span class="trophy-count">2</span>
+                <h3>แชมป์ ลีกคัพ</h3>
+                <p>(1986–87, 1992–93)</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2.5rem;">
+            <a href="https://www.arsenal.com/history/honours" target="_blank" class="btn">ดูรายการถ้วยรางวัลทั้งหมด &rarr;</a>
+        </div>
+    </section>
+
+    <!-- ส่วนติดต่อผู้พัฒนาเว็บไซต์ -->
+    <footer id="contact">
+        <div class="dev-card">
+            <h3>ข้อมูลผู้พัฒนาเว็บไซต์ (Web Developer)</h3>
+            <p><strong>ผู้จัดทำ:</strong> ด.ช.ภูริช ก๋าแก่น</p>
+            <p>พัฒนาด้วยภาษา HTML5 & CSS3 ตามหลักการออกแบบ UX/UI</p>
+            <div class="line-badge">
+                Line ID: 0613016618
+            </div>
+        </div>
+        <p style="font-size: 0.85rem; color: #9CA3AF;">
+            &copy; 2026 เว็บไซต์แฟนคลับสโมสรฟุตบอลอาร์เซนอล | ออกแบบและพัฒนาโดย ด.ช.ภูริช ก๋าแก่น
+        </p>
+    </footer>
+
+</body>
+</html>
